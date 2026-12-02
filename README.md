@@ -7,9 +7,7 @@ Een persoonlijke productiviteits-app voor werk en school, opgebouwd uit tabblade
 - **Rooster** met eigen kleuren (palet), overlappende lessen naast elkaar, meerdere dagen tegelijk invoeren.
 - **Agenda die twee kanten op synchroniseert** met **Google Agenda** (ook Samsung Agenda via je Google-account). Afspraken toevoegen, wijzigen en verwijderen in het dashboard komt ook in je agenda terecht.
 - **Agenda-links** (alleen lezen) voor Outlook, iPhone/iCloud en andere diensten.
-- **Mail**: zoveel postvakken als je wilt (Gmail, iCloud, Yahoo, school, werk) in één lijst, per postvak "alleen lezen" of "lezen en schrijven", postvakken tonen of verbergen, en een weergave die je zelf instelt. Mails schrijven en beantwoorden (alleen bij "lezen en schrijven", altijd met bevestiging), optioneel met een concept van de lokale AI. Alleen op je computer.
-- **AI-samenvattingen van je mail** (optioneel): elke mail in één zin, met een label "actie nodig", "verdacht" of "informatie", en een overzicht van vandaag of van gemiste mail. Een klein model draait op je eigen computer: je mail gaat niet naar de cloud.
-- **Zoeken in alles (Ctrl+K)** met snelle opdrachten zoals `taak: … morgen`, een **Vandaag-overzicht** (lessen, afspraken, deadlines van de week, mail die actie vraagt), **taken en deadlines uit een mail**, **Windows-meldingen** voor deadlines, taken, afspraken en lessen, en **bijlagen** opslaan en meesturen. Zie [docs/handig.md](docs/handig.md).
+- **Zoeken in alles (Ctrl+K)** met snelle opdrachten zoals `taak: … morgen`, een **Vandaag-overzicht** (lessen, afspraken, deadlines van de week) en **Windows-meldingen** voor deadlines, taken, afspraken en lessen. Zie [docs/handig.md](docs/handig.md).
 - **Synchronisatie tussen computer en gsm** via je eigen account, ook als de computer uit staat.
 - **Eigen indeling voor je gsm**: andere volgorde van widgets, en widgets verbergen.
 - **Automatische updates** op computer en gsm.
@@ -23,7 +21,6 @@ Een persoonlijke productiviteits-app voor werk en school, opgebouwd uit tabblade
 |---|---|
 | De app op je computer installeren | [docs/installeren-pc.md](docs/installeren-pc.md) |
 | Google Agenda koppelen (twee richtingen) | [docs/google-agenda-koppelen.md](docs/google-agenda-koppelen.md) |
-| Mail koppelen en gebruiken | [docs/mail.md](docs/mail.md) |
 | Agenda-links (alleen lezen, ook voor Outlook) | [docs/agenda-links.md](docs/agenda-links.md) |
 | De gsm-app | [docs/gsm-app.md](docs/gsm-app.md) |
 | Synchroniseren tussen computer en gsm | [docs/synchroniseren-pc-gsm.md](docs/synchroniseren-pc-gsm.md) |
