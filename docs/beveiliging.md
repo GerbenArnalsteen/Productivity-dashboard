@@ -15,19 +15,12 @@ Wat de app doet om je gegevens en inloggegevens te beschermen, en wat niemand ka
 - Kan een versleuteld bestand niet gelezen worden (bijvoorbeeld na een Windows-herinstallatie), dan staat de app als "niet ingelogd" en log je opnieuw in. Er gaat niets kapot en het bestand wordt niet verwijderd.
 - Inloggegevens staan nooit in `data.json`, nooit in OneDrive, nooit in Firebase en nooit op je gsm.
 
-## Mail
-- Postvakken en wachtwoorden staan in één versleuteld bestand (`mail.enc`). Mails worden alleen in het geheugen bewaard, nooit op schijf, en gaan nooit naar Firebase of de gsm.
-- **Alleen lezen** wordt op drie plekken afgedwongen: het Gmail-recht (`gmail.readonly`), postvakken die alleen-lezen worden geopend (IMAP `EXAMINE`, mails ophalen zonder ze als gelezen te markeren), en de server die elke wijziging voor zo'n postvak weigert. Bij een app-wachtwoord kan alleen de app dit bewaken: het wachtwoord zelf geeft de mailserver meer rechten.
-- **Verwijderen** verplaatst altijd naar de prullenbak. Er is geen definitief verwijderen.
-- Mail wordt als gewone tekst getoond: geen HTML, geen scripts, geen afbeeldingen van buitenaf (dus geen "leesbevestiging" via verborgen pixels). Links openen pas na bevestiging, met het echte adres zichtbaar.
-- Alleen TLS-verbindingen met gecontroleerde certificaten. Een testschakelaar voor de lokale testmailserver werkt niet in de echte app.
-- Foutmeldingen bevatten nooit een wachtwoord of token.
-- **AI-samenvattingen:** de pagina stuurt alleen mail-id's. De server haalt de tekst zelf op, dus de pagina kan de AI geen eigen tekst of opdrachten voeren. De AI heeft geen enkele actie tot zijn beschikking, het antwoord wordt teruggebracht tot een korte tekst en een label, en opmaaktekens worden verwijderd. De AI draait in een eigen Ollama-proces op `127.0.0.1` met een willekeurige poort, dat **geen enkel geheim** van de app meekrijgt (geen sessiesleutel, geen GitHub-token). Het model mag alleen een gewone modelnaam zijn (geen registeradres of pad). Samenvattingen staan alleen in het geheugen.
+## Meldingen
+- Alleen op de computer. Welke al verschenen, staat alleen in de browseropslag van de app (niet gesynchroniseerd).
+- "Blijf draaien in het systeemvak" bestaat alleen als je meldingen zelf aanzet. Bij afsluiten van Windows en bij een update sluit de app gewoon af.
 
-- Versturen kan alleen bij postvakken met "lezen en schrijven" en alleen na twee keer drukken (Versturen, dan Ja, versturen). Het afzenderadres bepaalt de server zelf; adressen en onderwerp met een regeleinde worden geweigerd (geen extra ontvangers smokkelen). Maximaal 50 ontvangers per mail en 20 mails per 10 minuten per postvak. SMTP alleen over TLS (poort 465 of 587, nooit 25), met certificaatcontrole.
-- Bijlagen: opslaan is altijd een download (nooit in de app geopend), met een opgeschoonde bestandsnaam en een waarschuwing bij programma's, macrobestanden en verdachte mails. Meesturen: eerst naar het geheugen van de app (max. 10 bestanden, 20 MB, gekoppeld aan één postvak, na 30 minuten of na het versturen weg).
-- Meldingen: alleen op de computer. Welke al verschenen, staat alleen in de browseropslag van de app (niet gesynchroniseerd).
-- Een AI-concept vult alleen het tekstvak. Het model kan geen ontvangers kiezen en niets versturen.
+## Mail
+De app heeft sinds december 2026 geen mailfunctie meer. De oude code staat in `archive/mail/`. Een nog opgeslagen bestand met mail-inloggegevens (`mail.enc`) wordt bij de eerste start na de update automatisch opgeruimd (`legacy-mail.js`): eerst wordt elke opgeslagen Gmail-toestemming bij Google ingetrokken, daarna wordt het bestand gewist. Is er dan geen internet, dan blijft het bestand staan en probeert de app het bij de volgende start opnieuw (zo gaan de toestemmingen niet verloren voor ze zijn ingetrokken). Wachtwoorden van andere postvakken (Yahoo, iCloud…) trek je zelf in bij die dienst.
 
 ## Wat dit niet kan beschermen
 - Schadelijke software die **als jij** op je computer draait, kan Windows vragen de gegevens te ontsleutelen. Dat kan geen enkele app op een gewone pc voorkomen. Houd Windows bijgewerkt en installeer niets onbetrouwbaars.
@@ -36,9 +29,8 @@ Wat de app doet om je gegevens en inloggegevens te beschermen, en wat niemand ka
 
 ## Tests
 ```powershell
+node tools/test-legacy.js    # het opruimen van de oude mail-inlogs: toestemmingen ingetrokken, bestand gewist, niets anders aangeraakt, bij geen internet blijft het bestand staan
 node tools/test-google.js    # inclusief weigeringen: geen sleutel, verkeerde host, vreemde herkomst, tekst/plain-aanval
-node tools/test-ai.js        # AI-samenvattingen tegen een nep-Ollama: uit staat echt uit, de AI krijgt alleen wat de server zelf ophaalt, geen geheimen in de omgeving, cache, vreemde invoer
-node tools/test-mail.js      # mail tegen een echte testmailserver (GreenMail) en een nep-Gmail: alleen-lezen blijft ongelezen, wijzigingen geweigerd, prullenbak in plaats van verwijderen, versturen (SMTP + nep-Gmail), geweigerde kopregels en de limieten
 C:\DashboardBuild\node_modules\electron\dist\electron.exe tools\test-vault.js   # versleuteling onder de echte Electron
 powershell -File tools\smoke-desktop.ps1                                         # het gebouwde programma in een geïsoleerde proefomgeving
 ```
